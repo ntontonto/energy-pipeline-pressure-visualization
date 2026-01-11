@@ -3,6 +3,7 @@ import express from "express";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createFetchRouter } from "./routes/fetch.js";
 
 const port = Number(process.env.PORT ?? 3001);
 
@@ -43,6 +44,8 @@ export function createApp() {
   app.get("/api/health", (_req, res) => {
     res.status(200).json({ status: "ok" });
   });
+
+  app.use("/api/fetch", createFetchRouter());
 
   app.get("/api/config", async (_req, res) => {
     try {

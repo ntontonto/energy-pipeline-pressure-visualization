@@ -43,6 +43,24 @@ sudo apt install ffmpeg
 pnpm render --out output.mp4
 ```
 
+## API
+
+Start the API server (default `http://localhost:3001`):
+
+```bash
+pnpm start
+```
+
+### POST /api/fetch
+
+Runs `energy-viz fetch` and returns execution logs (stdout/stderr) and cache file listing.
+
+```bash
+curl -sS -X POST http://localhost:3001/api/fetch \
+  -H 'content-type: application/json' \
+  -d '{"timeoutMs":300000}'
+```
+
 ### Use Custom Configuration
 
 ```bash
