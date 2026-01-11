@@ -4,8 +4,6 @@ import { Command } from 'commander';
 import { existsSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadConfig, getDefaultConfig, ConfigSchema } from './config.js';
-import { loadProcessedData } from './data/eurostat.js';
-import { encodeVideo, checkFfmpeg } from './render/encode.js';
 
 const program = new Command();
 
@@ -30,6 +28,9 @@ program
         console.log(`Default config written to: ${configPath}`);
         return;
       }
+
+      const { checkFfmpeg, encodeVideo } = await import('./render/encode.js');
+      const { loadProcessedData } = await import('./data/eurostat.js');
 
       // Check ffmpeg availability
       const ffmpegAvailable = await checkFfmpeg();
@@ -88,6 +89,8 @@ program
   .option('-c, --config <path>', 'Path to config JSON file')
   .action(async (options) => {
     try {
+      const { loadProcessedData } = await import('./data/eurostat.js');
+
       let config = getDefaultConfig();
       if (options.config) {
         const configPath = resolve(options.config);
