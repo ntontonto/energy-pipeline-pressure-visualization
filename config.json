@@ -1,0 +1,61 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "durationSec": 8,
+    "loopable": true
+  },
+  "data": {
+    "datasetCode": "nrg_ti_gasm",
+    "periodStart": "2024-01",
+    "periodEnd": "2024-12",
+    "euTopN": 8,
+    "partnerTopN": 5,
+    "cacheDir": "data/cache"
+  },
+  "sim": {
+    "tickHz": 60,
+    "initialStock": 0.85,
+    "baseDemandRate": 0.015,
+    "demandVariance": 0.25,
+    "flowScale": 1.0,
+    "seed": 42
+  },
+  "render": {
+    "backgroundColor": "#0a0a1a",
+    "pipeColor": "#4a9eff",
+    "pipeActiveColor": "#00d4ff",
+    "tankFillColor": "#00aaff",
+    "tankEmptyColor": "#1a1a2e",
+    "tankStrokeColor": "#ffffff",
+    "supplierColor": "#ff6b35",
+    "textColor": "#ffffff",
+    "warningColor": "#ff4444",
+    "highlightTop": 3,
+    "showLabels": true,
+    "pipeMinWidth": 2,
+    "pipeMaxWidth": 20,
+    "tankRadius": 55,
+    "supplierRadius": 35
+  },
+  "events": [
+    {
+      "type": "SUPPLY_SHOCK",
+      "time": 0.25,
+      "supplier": "RUS",
+      "valveMul": 0.2
+    },
+    {
+      "type": "SUPPLY_SHOCK",
+      "time": 0.5,
+      "supplier": "NOR",
+      "valveMul": 0.7
+    },
+    {
+      "type": "RECOVERY",
+      "time": 0.75,
+      "supplier": "NOR"
+    }
+  ]
+}

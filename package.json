@@ -1,0 +1,36 @@
+{
+  "name": "energy-pipeline-pressure-visualization",
+  "version": "1.0.0",
+  "description": "CLI tool to generate YouTube Shorts MP4 visualizing EU natural gas import pressure",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "energy-viz": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "render": "node --enable-source-maps dist/cli.js render",
+    "dev": "tsx src/cli.ts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "eurostat",
+    "natural-gas",
+    "visualization",
+    "geopolitics"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "tsx": "^4.7.0"
+  },
+  "dependencies": {
+    "canvas": "^2.11.2",
+    "commander": "^12.0.0",
+    "zod": "^3.22.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
