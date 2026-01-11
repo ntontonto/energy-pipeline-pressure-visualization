@@ -8,6 +8,7 @@
     "energy-viz": "dist/cli.js"
   },
   "scripts": {
+    "start": "npm --prefix api start",
     "build": "tsc",
     "render": "node --enable-source-maps dist/cli.js render",
     "dev": "tsx src/cli.ts",
