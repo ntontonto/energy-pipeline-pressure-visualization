@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createFetchRouter } from "./routes/fetch.js";
+import { createRenderRouter } from "./routes/render.js";
 
 const port = Number(process.env.PORT ?? 3001);
 
@@ -46,6 +47,7 @@ export function createApp() {
   });
 
   app.use("/api/fetch", createFetchRouter());
+  app.use("/api/render", createRenderRouter());
 
   app.get("/api/config", async (_req, res) => {
     try {

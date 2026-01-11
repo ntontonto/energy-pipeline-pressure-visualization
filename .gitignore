@@ -3,3 +3,4 @@ dist/
 *.mp4
 .temp_frames/
 data/cache/*.json
+api/storage/
